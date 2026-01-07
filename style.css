@@ -1,0 +1,123 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.sidebar {
+    background-color: #1e1e1e;
+    border-right: 1px solid #333;
+}
+
+.canvas-container {
+    background-image: linear-gradient(
+            45deg,
+            #1a1a1a 25%,
+            transparent 25%
+        ),
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #111;
+    cursor: crosshair;
+}
+
+.custom-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #444;
+    outline: none;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.tool-btn {
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background-color: #333;
+}
+
+.tool-btn.active {
+    background-color: #3b82f6;
+    color: white;
+}
+
+#brush-preview {
+    pointer-events: none;
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+#source-marker {
+    pointer-events: none;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ef4444;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+#source-marker::before,
+#source-marker::after {
+    content: "";
+    position: absolute;
+    background: #ef4444;
+}
+#source-marker::before {
+    width: 100%;
+    height: 2px;
+    top: 9px;
+    left: 0;
+}
+#source-marker::after {
+    width: 2px;
+    height: 100%;
+    top: 0;
+    left: 9px;
+}
+
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
